@@ -1,25 +1,24 @@
 import sys
-from PyQt5.QtWidgets import QApplication, QMainWindow, QLabel, QWidget, QHBoxLayout, QVBoxLayout, QGridLayout
+from PyQt5.QtWidgets import QApplication, QMainWindow, QLabel, QWidget, QVBoxLayout
 from PyQt5.QtGui import QIcon, QFont, QPixmap
-from PyQt5.QtCore import Qt
+from PyQt5.QtCore import QTimer, QTime, Qt
 
-class MainWindow(QMainWindow):
+class  DigitalClock(QWidget):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("PyQt5 GUI") # Set Name
-        self.setGeometry(700, 300, 400, 400) # Set vị trí kích thước
-        self.setWindowIcon(QIcon("clock.png")) # Set icon
+        self.time_label = QLabel(self)
+        self.timer = QTimer(self)
+        self.initUI()
 
-        label = QLabel(self)
-        label.setFont(QFont("Times", 30))
-        label.setGeometry(0, 0, 500, 500)
-        
-
+    def initUI(self):
+        self.setWindowTitle("Digital Clock")
+        self.setGeometry(100, 100, 300, 150)
+        self.setWindowIcon(QIcon("clock_icon.png"))
     
 def main():
     app = QApplication(sys.argv)
-    window = MainWindow()
-    window.show()
+    clock = DigitalClock()
+    clock.show()
     sys.exit(app.exec_())
 
 if __name__ == "__main__":
