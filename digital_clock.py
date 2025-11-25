@@ -2,11 +2,11 @@ import sys
 from PyQt5.QtWidgets import QApplication, QMainWindow, QLabel, QWidget, QVBoxLayout
 from PyQt5.QtGui import QIcon, QFont, QPixmap
 from PyQt5.QtCore import QTimer, QTime, Qt
-
+from PyQt5.QtGui import QFont, QFontDatabase
 class  DigitalClock(QWidget):
     def __init__(self):
         super().__init__()
-        self.time_label = QLabel("12:00:00", self)
+        self.time_label = QLabel(self)
         self.timer = QTimer(self)
         self.initUI()
 
@@ -16,12 +16,17 @@ class  DigitalClock(QWidget):
         self.setWindowIcon(QIcon("clock_icon.png")) 
 
         vbox = QVBoxLayout()
-        self.time_label.setFont(QFont("Arial", 48))
+        self.time_label.setFont(QFont("Arial", 150))
         self.time_label.setAlignment(Qt.AlignCenter)
-        self.time_label.setStyleSheet("color: yellow; font-size: 48px; background-color: black;")
+        self.time_label.setStyleSheet("color: yellow; font-size: 150px; background-color: black;")
         vbox.addWidget(self.time_label)
         self.setLayout(vbox)
 
+        font_id = QFontDatabase.addApplicationFont("DS-DIGIT.TTF")
+        font_family = QFontDatabase.applicationFontFamilies(font_id)[0]
+
+        my_font = QFont(font_family, 150)
+        self.time_label.setFont(my_font)
         self.timer.timeout.connect(self.update_time)
         self.timer.start(1000)  # Update every second
         self.update_time()  # Initial call to set the time immediately
